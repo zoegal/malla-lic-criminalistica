@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Malla Curricular - Lic. en Criminalística</title>
+
+<style>
+body {
+font-family: "Segoe UI", sans-serif;
+background: #fff0f5;
+margin: 0;
+padding: 20px;
+}
+
+h1 {
+text-align: center;
+color: #b03060;
+margin-bottom: 30px;
+}
+
+.malla {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 20px;
+}
+
+.columna {
+background: #ffe4ec;
+border-radius: 14px;
+padding: 15px;
+box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.columna h2 {
+text-align: center;
+color: #8b2f5b;
+margin-bottom: 15px;
+}
+
+.materia {
+background: #fff;
+border-radius: 10px;
+padding: 10px;
+margin-bottom: 10px;
+cursor: pointer;
+transition: 0.2s;
+position: relative;
+border-left: 6px solid #e88ab5;
+}
+
+.materia.aprobada {
+background: #f6c1d8;
+text-decoration: line-through;
+border-left-color: #b03060;
+}
+
+.materia.bloqueada {
+background: #f2f2f2;
+cursor: not-allowed;
+opacity: 0.6;
+}
+
+.tooltip {
+visibility: hidden;
+background: #b03060;
+color: #fff;
+text-align: center;
+border-radius: 6px;
+padding: 6px;
+font-size: 12px;
+position: absolute;
+z-index: 1;
+bottom: 110%;
+left: 50%;
+transform: translateX(-50%);
+width: 180px;
+}
+
+.materia.bloqueada:hover .tooltip {
+visibility: visible;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Malla Curricular – Licenciatura en Criminalística (IUPFA)</h1>
+
+<div class="malla" id="malla"></div>
+
+<script>
+const materias = [
+// PRIMER AÑO
+{ id: 1, nombre: "Introducción a la Criminología", año: 1 },
+{ id: 2, nombre: "Introducción e Historia de la Criminalística", año: 1 },
+{ id: 3, nombre: "Derecho Constitucional", año: 1 },
+{ id: 4, nombre: "Dibujo y Fotografía Aplicados", año: 1 },
+{ id: 5, nombre: "Documentología I", año: 1 },
+{ id: 6, nombre: "Análisis Matemático", año: 1 },
+{ id: 7, nombre: "Álgebra y Lógica", año: 1 },
+{ id: 8, nombre: "Química General e Inorgánica", año: 1 },
+
+// SEGUNDO AÑO
+{ id: 9, nombre: "Derecho Civil, Comercial y Laboral", año: 2, req: [3] },
+{ id: 10, nombre: "Derecho Penal", año: 2, req: [9] },
+{ id: 11, nombre: "Balística Forense", año: 2, req: [6,7] },
+{ id: 12, nombre: "Documentología II", año: 2, req: [5] },
+{ id: 13, nombre: "Física I", año: 2, req: [6,7] },
+{ id: 14, no
+
